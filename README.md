@@ -52,8 +52,8 @@ lake comparator
 
 [`comparator.json`](comparator.json) names both theorems, permits those three axioms and requests Nanoda as an additional checker. The [proof guide](PROOF.md#where-to-look-in-lean) maps the main steps to Lean declarations. The [source notes](NOTICE) identify the definitions taken from Formal Conjectures.
 
-## Authorship and license
+## Authorship and use of AI
 
-Han Wu chose the research question and directed the investigation. OpenAI Codex developed the mathematical argument, wrote the Lean proofs and documentation, and ran the local checks. [`formalization.yaml`](formalization.yaml) describes the workflow and the scope of verification.
+I worked with OpenAI Codex to develop the mathematical proof and formalize it in Lean. I also used Codex to examine small examples, run the verification checks and prepare the written proof. [`formalization.yaml`](formalization.yaml) gives further details.
 
-The repository is licensed under the [Apache License, Version 2.0](LICENSE).
+To cite this work, use [Han Wu, *The minimum expected number of proposals in stable marriage* (2026)](CITATION.cff). The proof and documentation are available under the [Apache License, Version 2.0](LICENSE).

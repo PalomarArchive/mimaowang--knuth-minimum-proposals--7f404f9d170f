@@ -91,16 +91,17 @@ automation:
         Codex used literature searches, small finite computations, Lean 4,
         Mathlib and local proof checking to develop and test the argument.
       prompting_notes: >-
-        Han Wu selected the question, directed the search toward arbitrary
-        fixed priorities and asked for a proof beyond enumeration, a check
-        for prior work and verification against the upstream statement.
+        After the small-market calculations, Han Wu identified the limits
+        of enumeration and proposed looking outside matching theory for
+        ways to count overlapping paths under arbitrary fixed priorities.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Local Windows machine for Lean and finite calculations"
   notes: >-
-    Codex developed the mathematical argument under Han Wu's direction,
-    wrote the Lean proofs and exposition, and ran the checks.
+    Han Wu worked with OpenAI Codex to develop the mathematical proof
+    and formalize it in Lean. Codex derived the counting argument, generated
+    the Lean code, ran the checks and drafted the exposition.
 fidelity:
   divergences: >-
     The minimum statement keeps the upstream quantifiers, definitions and
