@@ -1,34 +1,36 @@
 # The minimum expected number of proposals in stable marriage
 
-**Han Wu**
+**Han Wu** · [Mathematical proof](PROOF.md) · [Lean theorems](Solution.lean) · [Verification](#check-the-proof-in-lean)
 
-This repository proves [Knuth's minimum conjecture](https://arxiv.org/pdf/math/9503235#page=8) and characterizes every priority profile that attains the minimum. There are $n$ applicants and $n$ schools, each with one seat. Each applicant draws a complete ranking of the schools independently and uniformly. Each school has a fixed strict ranking of all applicants. The schools may disagree arbitrarily.
+**A common priority order minimizes the expected number of applications in student-proposing deferred acceptance.** We prove [Knuth’s conjecture](https://arxiv.org/pdf/math/9503235#page=8) for every market size when students rank schools independently and uniformly at random. Schools can sometimes disagree about whom to admit and still attain the minimum. We give an exact test for when this happens.
 
-Let $T(Q)$ be the expected number of proposals in applicant-proposing deferred acceptance when the schools use priorities $Q$. For every positive integer $n$ and every $Q$,
+There are $n$ students and $n$ schools, each with one seat. Every school fixes a strict ranking of all students before the students draw their lists. Under student-proposing deferred acceptance, a student applies first to the school at the top of the list and moves down the list after each rejection. A school holds the highest-priority applicant it has seen so far. A student admitted to a third choice has therefore made three applications. Counting applications gives the sum of the students’ assigned ranks.
+
+For every positive integer $n$ and every profile $Q$ of school priorities, the expected total number of applications satisfies
 
 $$
 T(Q) \ge (n+1)H_n-n, \qquad H_n=\sum_{k=1}^n \frac{1}{k}.
 $$
 
-**Equality holds exactly when the priorities are acyclic in the sense of [Ergin (2002)](https://kylewoodward.com/blog-data/pdfs/references/ergin-econometrica-2002A.pdf).** The test is simple. If one school ranks three applicants in the order $a,b,c$ and another ranks $c$ above $a$, the expected number of proposals is strictly larger. The three positions at the first school need not be consecutive. In the absence of such a pair of schools, the bound is attained.
+**The inequality is strict exactly when one school ranks three students in the order $a,b,c$ and another ranks $c$ above $a$.** The three students need not be consecutive on the first list. The absence of this pattern is [Ergin’s acyclicity condition](https://doi.org/10.1111/j.1468-0262.2002.00447.x) for schools with one seat.
 
-For example, with three applicants the schools can use any mixture of $a>b>c$ and $b>a>c$ and still attain the minimum of $13/3$. A school with $a>b>c$ and one with $c>a>b$ already force a strict increase, whatever the third school does.
+For example, three schools can use any mixture of $a>b>c$ and $b>a>c$ and still attain the minimum of $13/3$ applications on average. But if one school uses $a>b>c$ and another uses $c>a>b$, the average exceeds $13/3$ whatever the third school does.
 
-## What the bound adds
+## What was known
 
-[Knuth (1996, §6)](https://doi.org/10.1006/jagm.1996.0020) computed the value for a common priority order and asked whether disagreement could ever lower it. [Knoblauch (2007, Proposition 3)](https://media.economics.uconn.edu/working/2007-15.pdf#page=5) showed that the expected rank sum is asymptotic to $n\log n$ for arbitrary sequences of priorities. That limit leaves open the sign of the difference at any finite market size.
+[Knuth (1996, §6)](https://doi.org/10.1006/jagm.1996.0020) found the value for a common priority order. [Knoblauch (2007, Proposition 3)](https://media.economics.uconn.edu/working/2007-15.pdf#page=5) showed that for any sequence of priority profiles the ratio of the expected number of applications to Knuth’s value tends to one as the market grows. The ratio could approach one from either side. Knuth’s question asks whether it can ever fall below one, even in a single finite market.
 
-For acyclic priorities, [earlier results on assignment rules](REFERENCES.md#priorities-and-assignment) already imply equality. The key case is a priority profile with a cycle. We prove that every such profile gives a strictly higher expected rank sum. Together the two cases settle the minimum question for every size.
-
-The first theorem answers [`KnuthStableMarriage.minimum_proposals` in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a370ac7b70407eff0cef2472ba36997aeba5a45f/FormalConjectures/Paper/KnuthStableMarriage.lean#L65-L73). The second theorem gives the equality criterion. Knuth's questions about the **maximum** and the uniqueness of its maximizers are separate.
+For acyclic priorities, equality follows by [combining results of Ergin and Bade](REFERENCES.md#priorities-and-assignment). Our main step is to prove that **every priority profile containing a cycle has an expected total strictly above the minimum**. This resolves [`KnuthStableMarriage.minimum_proposals` in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a370ac7b70407eff0cef2472ba36997aeba5a45f/FormalConjectures/Paper/KnuthStableMarriage.lean#L65-L73) and completes the characterization of equality. Knuth’s two questions about the maximum are separate.
 
 ## How the proof works
 
-A school that sees just one applicant gives a way to measure the gap from the bound. Insert an extra school at an independent random position on each list and have it reject everyone. Let $S$ be the set of applicants who reach it. Let $D$ count those members of $S$ who are the sole applicants to their final schools. The gap divided by $n+1$ is exactly the expectation of $\mathbf{1}_{S\ne\varnothing}-D$.
+Imagine inserting one extra school at a uniformly random position on each student’s list, independently across students. The extra school rejects everyone, so the original assignments stay the same. Give the outcome one point if anyone applies to the extra school. Then subtract one point for each student who applies there and is the sole applicant to the real school that eventually admits them.
 
-An individual outcome can have a negative score. The [proof](PROOF.md) groups outcomes by the numbers of schools each applicant ranks above the final assignment. Within each group, paths of rejected proposals can meet. Taking unions of reachable sets counts their shared vertices once. Holding the intersections and their successors fixed leaves a signed sum over forests. A second count, using a pair of schools for each applicant, shows that this sum is nonnegative. A priority cycle supplies an outcome with a strictly positive contribution left over.
+This score measures the gap from Knuth’s bound. Its expectation is exactly the gap divided by $n+1$. Some outcomes score below zero. For example, if exactly two students apply to the extra school and each is the only applicant to their final school, the score is $-1$.
 
-[References and attribution](REFERENCES.md) describe the earlier results on stable matching, priorities, envy and forest enumeration used in the argument.
+The [proof](PROOF.md) groups outcomes that carry the same probability and counts their contributions together. The difficulty is that two chains of rejections can pass through the same student. We count the students reached by either chain just once, then hold the shared parts fixed while varying the rest of the assignment. The remaining choices form directed forests. A determinant counts these forests with signs. Regrouping its terms across assignments shows that the contributions in each group sum to at least zero. A priority cycle always leaves a strictly positive contribution.
+
+[References and attribution](REFERENCES.md) give the sources for the matching and counting arguments.
 
 ## Check the proof in Lean
 
