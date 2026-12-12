@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this formal proof and include the Git revision you used."
+title: "The minimum expected number of proposals in stable marriage"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Han
+version: "1.0.0"
+license: Apache-2.0
+keywords:
+  - stable marriage
+  - deferred acceptance
+  - school choice
+  - formal proof
+  - Lean 4

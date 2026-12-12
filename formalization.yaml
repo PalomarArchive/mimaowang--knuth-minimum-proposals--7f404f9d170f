@@ -1,0 +1,135 @@
+version: "v0.4"
+project:
+  name: "The minimum expected number of proposals in stable marriage"
+  description: >-
+    In a market with n applicants and n single-seat schools, applicants draw
+    independent uniform rankings of all schools. Each school has an arbitrary
+    fixed strict priority order. We prove Knuth's conjecture that the expected
+    number of proposals in applicant-proposing deferred acceptance is at least
+    (n+1) H_n - n for every positive n, where H_n is the nth harmonic number.
+    We also characterize every minimizing priority profile. Equality holds
+    exactly when no school ranks three applicants a, b, c in that order while
+    another ranks c above a. This is Ergin acyclicity at unit capacity.
+  authors: ["Han Wu"]
+  responsible_maintainers: ["Han Wu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.GT", "econ.TH"]
+  msc2020: ["91B68", "05D15", "05C05"]
+sources:
+  - title: "The finite minimum proposal bound and its equality cases"
+    authors: ["Han Wu"]
+    type: original-proof
+    relationship: other
+    location: "PROOF.md and Proof.lean in this repository"
+    note: >-
+      This project presents the proof of the conjecture and the equality
+      characterization together. The conjecture and the common-order value
+      are due to Knuth. See REFERENCES.md for the prior results and the scope
+      of the literature search.
+    license: Apache-2.0
+  - title: "An Exact Analysis of Stable Allocation"
+    authors: ["Donald E. Knuth"]
+    type: paper
+    id: "https://doi.org/10.1006/jagm.1996.0020"
+    location: "Section 6, p. 441"
+    relationship: background
+    note: "Source of the minimum question and the common-priority benchmark."
+    author_endorsement: not-contacted
+  - title: "Marriage Matching: A Conjecture of Donald Knuth"
+    authors: ["Vicki Knoblauch"]
+    id: "https://media.economics.uconn.edu/working/2007-15.pdf"
+    type: paper
+    location: "Proposition 3"
+    relationship: background
+    note: "Asymptotic result for arbitrary sequences of fixed priorities."
+  - title: "Efficient Resource Allocation on the Basis of Priorities"
+    authors: ["Haluk I. Ergin"]
+    type: paper
+    id: "https://doi.org/10.1111/j.1468-0262.2002.00447.x"
+    relationship: background
+    note: "Origin of the acyclicity condition used for equality."
+  - title: "Random Serial Dictatorship: The One and Only"
+    authors: ["Sophie Bade"]
+    type: paper
+    id: "https://doi.org/10.1287/moor.2019.0987"
+    relationship: background
+    note: "Combined with Ergin's theorem, the uniform role lottery gives equality for acyclic priorities. This project proves that case directly as well."
+  - title: "The Large and Likely Inefficiency of Stable Matching Mechanisms"
+    authors: ["Josué Ortega", "Gabriel Ziegler", "R. Pablo Arribillaga", "Geng Zhao"]
+    type: paper
+    id: "https://arxiv.org/abs/2407.19831"
+    relationship: background
+    note: "Envy graph and the description of acyclic priorities by disjoint adjacent pairs in Appendix A.4."
+  - title: "The Distribution of Envy in Matching Markets"
+    authors: ["Josué Ortega", "Gabriel Ziegler", "R. Pablo Arribillaga", "Geng Zhao"]
+    type: paper
+    id: "https://doi.org/10.1016/j.econlet.2026.112936"
+    relationship: background
+    note: "Proposition 1 gives a harmonic expectation for the number of unenvied students in a random market."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a370ac7b70407eff0cef2472ba36997aeba5a45f/FormalConjectures/Paper/KnuthStableMarriage.lean#L65-L73"
+    relationship: builds-on
+    note: >-
+      The profile, proposal transition, termination horizon, proposal counter,
+      expectation and minimum statement are taken from Formal Conjectures.
+      NOTICE identifies the three source files. The equality theorem is added here.
+status:
+  scope: >-
+    Both results hold for all positive market sizes and all fixed receiver
+    priority profiles. The separate upper bound conjecture for cyclic
+    priorities and the uniqueness of maximizers are outside this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex used literature searches, small finite computations, Lean 4,
+        Mathlib and local proof checking to develop and test the argument.
+      prompting_notes: >-
+        Han Wu selected the question, directed the search toward arbitrary
+        fixed priorities and asked for a proof beyond enumeration, a check
+        for prior work and verification against the upstream statement.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Windows machine for Lean and finite calculations"
+  notes: >-
+    Codex developed the mathematical argument under Han Wu's direction,
+    wrote the Lean proofs and exposition, and ran the checks.
+fidelity:
+  divergences: >-
+    The minimum statement keeps the upstream quantifiers, definitions and
+    normalization. This project removes catalog attributes, extracts the
+    required definitions, and uses Mathlib with Lean 4.36.0. The upstream
+    version used for the direct type comparison uses Lean 4.33.1.
+review:
+  status: self-assessed
+  notes: >-
+    The agent checked the model against Knuth's question and the pinned Lean
+    declaration, recompiled the proof with the upstream definitions alone,
+    and checked both solution declarations and their axioms. Lake Comparator
+    compared locally generated exports on Windows without Linux sandboxing.
+    Lean, Nanoda and Con-ron accepted the solution export. These are local
+    checks. No independent human review is claimed.
+alignment:
+  namespace: "KnuthStableMarriage"
+  statements:
+    - source: "Knuth (1996), Section 6, minimum expected rank sum"
+      lean: "KnuthStableMarriage.minimum_proposals"
+      module: Solution
+      status: proved
+      note: "Each applicant makes one proposal for every position through the assigned school."
+    - source: "PROOF.md, Section 6, equality characterization"
+      lean: "KnuthStableMarriage.minimum_equality_iff"
+      module: Solution
+      status: proved
+      note: "KnuthDA.Acyclic is Ergin acyclicity with one seat per school."
+acknowledgements: >-
+  The Formal Conjectures authors and GitHub contributor bocowgill supplied
+  the formal problem and the algorithm. This development uses Lean and
+  Mathlib. REFERENCES.md gives the mathematical sources.

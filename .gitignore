@@ -1,0 +1,8 @@
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.log
+/.vscode/
+/__pycache__/

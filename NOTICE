@@ -1,0 +1,25 @@
+The minimum expected number of proposals in stable marriage
+Copyright 2026 Han Wu
+
+This distribution includes portions of Google DeepMind's Formal Conjectures.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+
+Source revision
+https://github.com/google-deepmind/formal-conjectures/tree/a370ac7b70407eff0cef2472ba36997aeba5a45f
+
+FormalConjecturesForMathlib/Combinatorics/StableMarriage.lean
+    StableMarriage.Profile
+
+FormalConjecturesForMathlib/Combinatorics/StableMarriage/DeferredAcceptance.lean
+    StableMarriage.ProposalState, proposalStep, deferredAcceptance, numProposals
+
+FormalConjectures/Paper/KnuthStableMarriage.lean
+    KnuthStableMarriage.Priorities, expectedProposals, minimum_proposals
+
+Challenge.lean and Proof.lean extract the required definitions, use direct
+Mathlib imports and omit unrelated declarations. Challenge.lean and Solution.lean
+reproduce the minimum statement without the catalog attributes. The former
+includes a second challenge about equality. The latter supplies proofs of both
+statements using Proof.lean. The original question and algorithm were contributed
+to Formal Conjectures in https://github.com/google-deepmind/formal-conjectures/pull/7840.
